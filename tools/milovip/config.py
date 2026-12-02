@@ -13,7 +13,7 @@ from hub.lang import T
 from hub.ui import make_icon
 
 
-APP = "CamiLab"
+APP = "MiLOVIP"
 EXT_VI = ".cami"
 EXT_PROJ = ".camp"
 PROJ = "(proyecto)"
@@ -21,7 +21,7 @@ TOOLS_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(TOOLS_DIR)
 ICON_DIR = os.path.join(REPO, "iconos")
 IMAGES_DIR = os.path.join(REPO, "Images")
-WIKI_URL = "https://github.com/PabloJLM/LV_ESP32/wiki"
+WIKI_URL = "https://github.com/PabloJLM/TLG/wiki"
 
 
 def port_list():
@@ -54,20 +54,25 @@ def icon_file(name, ext):
 
 
 def side_image():
-    for name in ("camilab_side.png", "logo.png"):
+    for name in ("milovip_side.png", "logo.png"):
         p = os.path.join(IMAGES_DIR, name)
         if os.path.isfile(p):
             return p
     return None
 
 
+def tesla_image():
+    p = os.path.join(IMAGES_DIR, "logo_tesla.png")
+    return p if os.path.isfile(p) else None
+
+
 def app_icon(project=False):
-    name = "camp" if project else "camilab"
+    name = "camp" if project else "milovip"
     for ext in (".png", ".ico"):
         p = icon_file(name, ext)
         if p:
             return QIcon(p)
-    return QIcon(make_icon("app_camp" if project else "app_camilab", 64))
+    return QIcon(make_icon("app_camp" if project else "app_milovip", 64))
 
 
 def cfg_read():
@@ -226,8 +231,8 @@ def set_theme(name):
 
 # (texto del menú, script o carpeta en tools/, argumentos)
 HERRAMIENTAS = [
-    ("Hub de instrumentos", "hub", []),
-    ("Flasher (programar placa)", "flasher.py", ["--tool", "flash"]),
+    ("TLG Instrument Manager", "hub", []),
+    ("TLG Firmware Installer", "flasher.py", ["--tool", "flash"]),
 ]
 
 
@@ -250,7 +255,7 @@ def lanzar(script, args, parent=None):
 def launch_cmd():
     if getattr(sys, "frozen", False):
         return [sys.executable]
-    return [python_exe(), os.path.join(TOOLS_DIR, "camilab")]
+    return [python_exe(), os.path.join(TOOLS_DIR, "milovip")]
 
 
 def ensure_icon(name, ext, size=256):
@@ -271,8 +276,8 @@ def ensure_icon(name, ext, size=256):
 def associate_windows():
     import winreg
     cmd = " ".join('"%s"' % c for c in launch_cmd()) + ' "%1"'
-    items = [(EXT_VI, "TeslaLab.CamiLab.Instrument", T("Instrumento CamiLab"), "camilab"),
-             (EXT_PROJ, "TeslaLab.CamiLab.Project", T("Proyecto CamiLab"), "camp")]
+    items = [(EXT_VI, "TeslaLab.MiLOVIP.Instrument", T("Instrumento MiLOVIP"), "milovip"),
+             (EXT_PROJ, "TeslaLab.MiLOVIP.Project", T("Proyecto MiLOVIP"), "camp")]
     missing = []
 
     def put(path, value):
@@ -301,7 +306,7 @@ def associate_linux():
     app_dir = os.path.join(share, "applications")
     os.makedirs(mime_dir, exist_ok=True)
     os.makedirs(app_dir, exist_ok=True)
-    with open(os.path.join(mime_dir, "camilab.xml"), "w", encoding="utf-8") as f:
+    with open(os.path.join(mime_dir, "milovip.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">\n'
                 '  <mime-type type="application/x-cami">\n'
@@ -310,10 +315,10 @@ def associate_linux():
                 '  <mime-type type="application/x-camp">\n'
                 '    <comment>%s</comment>\n    <glob pattern="*%s"/>\n'
                 '    <icon name="application-x-camp"/>\n  </mime-type>\n'
-                '</mime-info>\n' % (T("Instrumento CamiLab"), EXT_VI,
-                                    T("Proyecto CamiLab"), EXT_PROJ))
+                '</mime-info>\n' % (T("Instrumento MiLOVIP"), EXT_VI,
+                                    T("Proyecto MiLOVIP"), EXT_PROJ))
     missing = []
-    for src, dst in (("camilab", ("apps", "camilab")), ("camilab", ("mimetypes", "application-x-cami")),
+    for src, dst in (("milovip", ("apps", "milovip")), ("milovip", ("mimetypes", "application-x-cami")),
                      ("camp", ("mimetypes", "application-x-camp"))):
         png = ensure_icon(src, ".png")
         if not png:
@@ -326,16 +331,16 @@ def associate_linux():
             im.scaled(sz, sz, Qt.KeepAspectRatio, Qt.SmoothTransformation).save(
                 os.path.join(d, dst[1] + ".png"))
     exe = " ".join('"%s"' % c for c in launch_cmd())
-    with open(os.path.join(app_dir, "camilab.desktop"), "w", encoding="utf-8") as f:
+    with open(os.path.join(app_dir, "milovip.desktop"), "w", encoding="utf-8") as f:
         f.write("[Desktop Entry]\nType=Application\nName=%s\nComment=%s\nExec=%s %%f\n"
-                "Icon=camilab\nTerminal=false\nCategories=Education;Science;Electronics;\n"
+                "Icon=milovip\nTerminal=false\nCategories=Education;Science;Electronics;\n"
                 "MimeType=application/x-cami;application/x-camp;\n"
                 % (APP, T("Instrumentación de bajo costo"), exe))
     for cmd in (["update-mime-database", os.path.join(share, "mime")],
                 ["update-desktop-database", app_dir],
                 ["gtk-update-icon-cache", "-f", "-t", os.path.join(share, "icons", "hicolor")],
-                ["xdg-mime", "default", "camilab.desktop", "application/x-cami"],
-                ["xdg-mime", "default", "camilab.desktop", "application/x-camp"]):
+                ["xdg-mime", "default", "milovip.desktop", "application/x-cami"],
+                ["xdg-mime", "default", "milovip.desktop", "application/x-camp"]):
         try:
             subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
         except (OSError, subprocess.SubprocessError):

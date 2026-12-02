@@ -7,8 +7,8 @@ import core
 from hub.dev import BOARD_NAMES, DEFAULT_VREF, VREF
 from hub.lang import T
 
-from camilab.config import PROJ
-from camilab.simulador import FakeSerial
+from milovip.config import PROJ
+from milovip.simulador import FakeSerial
 
 
 class Spec(object):
@@ -352,7 +352,7 @@ def f_ftp_set(ctx, node, inp):
 
 SES = ("ses", "ses", None, "sesión")
 CH = ("ch", "num", 0.0, "canal")
-CAT_IO = "LV_ESP32"
+CAT_IO = "TLG Hub"
 
 spec("open", CAT_IO, "Abrir puerto", [("port", "str", None, "puerto")],
      [("ses", "ses", "sesión"), ("board", "str", "placa")],

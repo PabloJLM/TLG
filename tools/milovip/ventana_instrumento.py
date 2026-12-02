@@ -12,14 +12,14 @@ from PyQt5.QtWidgets import (
 import hub.lang as hlang
 from hub.lang import LANGS, T
 
-from camilab import personalizados
-from camilab.bloques import SPECS
-from camilab.config import APP, app_icon, EXT_VI, HERRAMIENTAS, lanzar, TH, THEME_NAMES
-from camilab.diagrama import Diagram, Palette
-from camilab.documento import new_doc, save_json
-from camilab.ejemplos import EXAMPLE_GROUPS
-from camilab.motor import EngineThread, RunCtx
-from camilab.panel import Panel, PanelPalette
+from milovip import personalizados
+from milovip.bloques import SPECS
+from milovip.config import APP, app_icon, EXT_VI, HERRAMIENTAS, lanzar, TH, THEME_NAMES
+from milovip.diagrama import Diagram, Palette
+from milovip.documento import new_doc, save_json
+from milovip.ejemplos import EXAMPLE_GROUPS
+from milovip.motor import EngineThread, RunCtx
+from milovip.panel import Panel, PanelPalette
 
 
 def _radio(menu, items, actual, al_elegir):
@@ -60,7 +60,7 @@ def add_language(menu, app, parent):
 
 
 def add_tools(menu, parent):
-    from camilab import personalizados
+    from milovip import personalizados
     menu.addAction(T("Bloques personalizados")).triggered.connect(
         lambda: personalizados.show(parent))
     for texto, script, args in HERRAMIENTAS:
@@ -182,7 +182,7 @@ class InstrumentWindow(QMainWindow):
                         (T("Guardar como..."), "Ctrl+Shift+S", self.save_as)])
         add_examples(m, self.app)
         m.addSeparator()
-        m.addAction(T("Inicio de CamiLab")).triggered.connect(self.app.show_home)
+        m.addAction(T("Inicio de MiLOVIP")).triggered.connect(self.app.show_home)
         m.addAction(T("Cerrar")).triggered.connect(self.close)
         m = mb.addMenu(T("Editar"))
         a = m.addAction(T("Eliminar selección"))
@@ -264,7 +264,7 @@ class InstrumentWindow(QMainWindow):
         start = self.path or os.path.join(self.project.folder() if self.project else
                                           os.path.expanduser("~"), self.untitled + EXT_VI)
         p, _f = QFileDialog.getSaveFileName(self, T("Guardar instrumento"), start,
-                                            T("Instrumento CamiLab") + " (*%s)" % EXT_VI)
+                                            T("Instrumento MiLOVIP") + " (*%s)" % EXT_VI)
         if not p:
             return False
         if not p.lower().endswith(EXT_VI):

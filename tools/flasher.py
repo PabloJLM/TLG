@@ -52,7 +52,7 @@ class ToolWindow(QWidget):
         self.inputs = []
         self.setObjectName("panel")
         self.setStyleSheet(QSS)
-        self.setWindowTitle("LV_ESP32")
+        self.setWindowTitle("TLG Firmware Installer")
         self.setMinimumSize(660, 540)
 
         root = QVBoxLayout(self)
@@ -316,14 +316,14 @@ class Launcher(QWidget):
         super().__init__()
         self.setObjectName("panel")
         self.setStyleSheet(QSS)
-        self.setWindowTitle("LV_ESP32")
+        self.setWindowTitle("TLG Firmware Installer")
         self.setMinimumSize(420, 240)
         self.kids = []
 
         v = QVBoxLayout(self)
         v.setContentsMargins(20, 16, 20, 16)
         v.setSpacing(10)
-        title = QLabel("LV_ESP32")
+        title = QLabel("TLG Firmware Installer")
         title.setObjectName("title")
         v.addWidget(title)
         v.addWidget(hint("Preparar la tarjeta para usarla desde LabVIEW."))
@@ -349,7 +349,7 @@ def main():
     a = ap.parse_args()
 
     app = QApplication(sys.argv)
-    app.setApplicationName("LV_ESP32")
+    app.setApplicationName("TLG Firmware Installer")
     app.setStyle("Fusion")
     app.setWindowIcon(app_icon("flasher"))
     if a.tool == "flash":

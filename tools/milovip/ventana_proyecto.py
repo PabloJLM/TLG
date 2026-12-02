@@ -11,10 +11,10 @@ import core
 from hub.dev import ADC_BITS, BOARD_NAMES, DEFAULT_ADC_BITS, DEFAULT_VREF, PINS, VREF
 from hub.lang import T
 
-from camilab.documento import save_json
-from camilab.config import APP, EXT_PROJ, EXT_VI, app_icon
-from camilab.ventana_instrumento import add_actions
-from camilab.simulador import FakeSerial
+from milovip.documento import save_json
+from milovip.config import APP, EXT_PROJ, EXT_VI, app_icon
+from milovip.ventana_instrumento import add_actions
+from milovip.simulador import FakeSerial
 
 
 class IdentThread(QThread):
@@ -71,7 +71,7 @@ class ProjectWindow(QMainWindow):
         QMainWindow.__init__(self)
         self.app = app
         self.path = path
-        self.data = {"camilab_project": 1, "name": T("Mi proyecto"), "port": "SIM",
+        self.data = {"milovip_project": 1, "name": T("Mi proyecto"), "port": "SIM",
                      "instruments": [], "notes": ""}
         if path:
             with open(path, encoding="utf-8") as f:
@@ -129,7 +129,7 @@ class ProjectWindow(QMainWindow):
         m = mb.addMenu(T("Archivo"))
         add_actions(m, [(T("Guardar proyecto"), "Ctrl+S", self.save),
                         (T("Guardar proyecto como..."), "Ctrl+Shift+S", self.save_as)])
-        m.addAction(T("Inicio de CamiLab")).triggered.connect(self.app.show_home)
+        m.addAction(T("Inicio de MiLOVIP")).triggered.connect(self.app.show_home)
         m.addAction(T("Cerrar")).triggered.connect(self.close)
         b1.clicked.connect(self.scan)
         b2.clicked.connect(self.probe)
@@ -220,7 +220,7 @@ class ProjectWindow(QMainWindow):
 
     def add_existing(self):
         paths, _f = QFileDialog.getOpenFileNames(self, T("Agregar instrumentos"), self.folder(),
-                                                 T("Instrumento CamiLab") + " (*%s)" % EXT_VI)
+                                                 T("Instrumento MiLOVIP") + " (*%s)" % EXT_VI)
         for p in paths:
             self.add_instrument(p)
 
@@ -258,7 +258,7 @@ class ProjectWindow(QMainWindow):
         old = self.abs_paths()
         p, _f = QFileDialog.getSaveFileName(self, T("Guardar proyecto"),
                                             os.path.join(self.folder(), self.name() + EXT_PROJ),
-                                            T("Proyecto CamiLab") + " (*%s)" % EXT_PROJ)
+                                            T("Proyecto MiLOVIP") + " (*%s)" % EXT_PROJ)
         if not p:
             return False
         if not p.lower().endswith(EXT_PROJ):

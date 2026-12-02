@@ -60,7 +60,7 @@ class Calibration(object):
             os.replace(tmp, self.path)
         except OSError as e:
             raise CalError(T("No se pudo guardar la calibración (sigue activa hasta cerrar "
-                           "el Hub): %s") % e)
+                           "el TLG Instrument Manager): %s") % e)
 
     def _get(self, board):
         return self.boards.get(board) or {}

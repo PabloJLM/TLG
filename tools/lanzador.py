@@ -8,10 +8,10 @@ from PyQt5.QtWidgets import QApplication, QPushButton, QVBoxLayout, QWidget
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 
 APPS = (
-    ("Cargar firmware", ["flasher.py", "--tool", "flash"]),
-    ("Hub", ["hub"]),
-    ("CamiLab", ["camilab"]),
-    ("Tester", ["tester.py"]),
+    ("TLG Firmware Installer", ["flasher.py", "--tool", "flash"]),
+    ("TLG Instrument Manager", ["hub"]),
+    ("MiLOVIP", ["milovip"]),
+    ("TLG CLI", ["tester.py"]),
 )
 
 
@@ -22,7 +22,7 @@ def abrir(args):
 app = QApplication(sys.argv)
 app.setWindowIcon(QIcon(os.path.join(os.path.dirname(TOOLS), "iconos", "lanzador.png")))
 w = QWidget()
-w.setWindowTitle("LV_ESP32")
+w.setWindowTitle("TLG")
 v = QVBoxLayout(w)
 for name, args in APPS:
     b = QPushButton(name)

@@ -8,10 +8,10 @@ from PyQt5.QtWidgets import (
 
 from hub.lang import T
 
-from camilab.bloques import SPECS
-from camilab.config import fill_ports, port_value, tcol, TH
-from camilab.documento import const_text, node_size, ports
-from camilab.widgets import REPS, pick_image
+from milovip.bloques import SPECS
+from milovip.config import fill_ports, port_value, tcol, TH
+from milovip.documento import const_text, node_size, ports
+from milovip.widgets import REPS, pick_image
 
 
 MIME = "application/x-camiblock"

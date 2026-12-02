@@ -1,4 +1,4 @@
-# Protocolo serial LV_ESP32
+# Protocolo serial TLG
 
 Referencia de cada comando, qué bytes espera la placa y qué devuelve. Sale de `firmware/lv_protocol.cpp`, `firmware/lv_gen.cpp` y `firmware/lv_hal.cpp`, versión de firmware 3.0.0. 
 

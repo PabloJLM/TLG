@@ -500,7 +500,7 @@ class InstrumentWindow(QWidget):
         self._once = False
         self.setObjectName("panel")
         self.setStyleSheet(QSS)
-        self.setWindowTitle("LV_ESP32 - " + self.TITLE)
+        self.setWindowTitle("TLG - " + self.TITLE)
 
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 4, 0, 6)
@@ -591,7 +591,7 @@ class InstrumentWindow(QWidget):
         d = self.dev
         self.lb_dev.setText(("%s  ·  %s" % (d.board_name, d.port)) if d.connected
                             else T("(sin conexión)"))
-        self.setWindowTitle("LV_ESP32 - %s%s" % (
+        self.setWindowTitle("TLG - %s%s" % (
             self.TITLE, ("  -  " + d.board_name) if d.connected else ""))
         self.refresh_channels()
         self.sync()
@@ -636,7 +636,7 @@ class InstrumentWindow(QWidget):
         if self.running:
             return
         if not self.dev.connected:
-            self.set_status(T("Conecta una tarjeta desde el launcher."), "err")
+            self.set_status(T("Conecta una tarjeta desde TLG Instrument Manager."), "err")
             return
         self.sync()
         self._once = self.MODES and self.cb_mode.currentIndex() == 1

@@ -12,7 +12,7 @@ from hub.hub import Hub, TOOLS
 
 
 def main():
-    ap = argparse.ArgumentParser(description="LV_ESP32 Instrument Hub")
+    ap = argparse.ArgumentParser(description="TLG Instrument Manager")
     ap.add_argument("--port", default=None, help=T("puerto de la tarjeta (COM5, /dev/ttyUSB0...)"))
     ap.add_argument("--sim", action="store_true", help=T("usar el simulador, sin tarjeta"))
     ap.add_argument("--lang", choices=[k for k, _n in LANGS], default=None,
@@ -21,7 +21,7 @@ def main():
                     help=T("abrir directo un instrumento al conectar"))
     a = ap.parse_args()
     app = QApplication(sys.argv)
-    app.setApplicationName("LV_ESP32 Instrument Hub")
+    app.setApplicationName("TLG Instrument Manager")
     app.setStyle("Fusion")
     app.setWindowIcon(app_icon("hub"))
     hub = Hub(a.port, a.sim, a.tool)

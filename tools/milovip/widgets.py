@@ -12,7 +12,7 @@ from hub.lang import T
 from hub.ui import C_CH, Led, Plot
 
 import base64
-from camilab.config import APP, fill_ports, port_value, PROJ, style_plot, TH
+from milovip.config import APP, fill_ports, port_value, PROJ, style_plot, TH
 
 
 PMIME = "application/x-camipanel"

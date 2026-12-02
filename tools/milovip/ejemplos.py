@@ -2,9 +2,9 @@ import os
 
 from hub.lang import T
 
-from camilab.config import IMAGES_DIR
-from camilab.documento import add_node, add_wire, new_doc
-from camilab.widgets import img_to_b64
+from milovip.config import IMAGES_DIR
+from milovip.documento import add_node, add_wire, new_doc
+from milovip.widgets import img_to_b64
 
 
 class ExB(object):
@@ -431,7 +431,7 @@ def ex_lcd():
     b = ExB("Texto en LCD I2C", 2, 3)
     op = b.n("open", 20, 150)
     lp = b.n("while", 200, 60, w=520, h=320)
-    tx = b.n("ctl_str", 220, 110, cell=(0, 0, 1, 2), label="Texto", value="Hola CamiLab")
+    tx = b.n("ctl_str", 220, 110, cell=(0, 0, 1, 2), label="Texto", value="Hola MiLOVIP")
     rw = b.n("ctl_ring", 220, 170, cell=(0, 2), label="Fila", options="Fila 1;Fila 2", value=0.0)
     cn = b.n("ctl_num", 220, 230, cell=(1, 0), label="Columna", min=0.0, max=15.0, value=0.0,
              rep="byte")

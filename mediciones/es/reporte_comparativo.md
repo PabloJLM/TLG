@@ -1,4 +1,4 @@
-# Comparativa de placas, firmware LV_ESP32 3.0.0
+# Comparativa de placas, firmware TLG 3.0.0
 
 Mediciones del 24 y 25 de noviembre de 2026 con `tools/medir.py`, desde Python en Windows 11, a 115200 baudios. Cada placa: 3 corridas, 1000 comandos por tipo para la latencia, 10 s por prueba de tasa y 10 000 comandos por corrida para los fallos. El detalle de cada placa está en su reporte individual.
 

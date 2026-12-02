@@ -89,7 +89,7 @@
   #define LV_T_NEO       PB0, PA12,
 
 #else
-  #error "Tarjeta no soportada por LV_ESP32 v3. Agrega su tabla en lv_boards.h."
+  #error "Tarjeta no soportada por TLG v3. Agrega su tabla en lv_boards.h."
 #endif
 
 #ifdef LV_ONLINE

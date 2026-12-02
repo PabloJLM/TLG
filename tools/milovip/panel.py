@@ -7,9 +7,9 @@ from PyQt5.QtWidgets import (
 
 from hub.lang import T
 
-from camilab.bloques import CTL_KINDS, IND_KINDS, PANEL_ONLY
-from camilab.config import APP
-from camilab.widgets import REPS, Banner, FreeText, Grid, pick_image, PItem, PMIME
+from milovip.bloques import CTL_KINDS, IND_KINDS, PANEL_ONLY
+from milovip.config import APP
+from milovip.widgets import REPS, Banner, FreeText, Grid, pick_image, PItem, PMIME
 
 
 class Panel(QWidget):
@@ -320,7 +320,7 @@ class Panel(QWidget):
 class PanelPalette(QTreeWidget):
     def __init__(self):
         QTreeWidget.__init__(self)
-        from camilab.diagrama import style_tree
+        from milovip.diagrama import style_tree
         style_tree(self)
         self.setDragEnabled(True)
         groups = [(T("Controles"), [(k, l) for k, l, _o in CTL_KINDS]),

@@ -1,4 +1,4 @@
-# Board comparison, LV_ESP32 firmware 3.0.0
+# Board comparison, TLG firmware 3.0.0
 
 Measured on 24 and 25 November 2026 with `tools/medir.py`, from Python on Windows 11, at 115200 baud. Each board: 3 runs, 1000 commands per type for latency, 10 s per rate test and 10 000 commands per run for failures. The details of each board are in its own report.
 

@@ -79,8 +79,8 @@ EN = {
 
     "No hay tarjeta conectada.": "No board connected.",
     "Salida desconocida: %s": "Unknown output: %s",
-    "La tarjeta en %s no responde. ¿Tiene el firmware LV_ESP32 v3?":
-        "The board on %s does not answer. Does it have the LV_ESP32 v3 firmware?",
+    "La tarjeta en %s no responde. ¿Tiene el firmware TLG v3?":
+        "The board on %s does not answer. Does it have the TLG v3 firmware?",
     "No se pudo abrir %s: %s": "Could not open %s: %s",
     "Error de comunicacion: %s": "Communication error: %s",
     "AO%d  (DAC, %s)": "AO%d  (DAC, %s)",
@@ -92,7 +92,7 @@ EN = {
     "Continuo": "Continuous",
     "Una vez": "Run once",
     "Ayuda": "Help",
-    "Conecta una tarjeta desde el launcher.": "Connect a board from the launcher.",
+    "Conecta una tarjeta desde TLG Instrument Manager.": "Connect a board from TLG Instrument Manager.",
     "Guardar datos": "Save data",
     "Guardado: %s  (%d filas)": "Saved: %s  (%d rows)",
     "No se pudo guardar: %s": "Could not save: %s",
@@ -301,8 +301,8 @@ EN = {
     "Vref y Rref guardados para %s.": "Vref and Rref saved for %s.",
     "Puntos muy juntos: sepáralos al menos %d cuentas (usa ~10 %% y ~90 %% del rango).":
         "Points too close: separate them by at least %d counts (use ~10 %% and ~90 %% of the range).",
-    "No se pudo guardar la calibración (sigue activa hasta cerrar el Hub): %s":
-        "Could not save the calibration (still active until the Hub is closed): %s",
+    "No se pudo guardar la calibración (sigue activa hasta cerrar el TLG Instrument Manager): %s":
+        "Could not save the calibration (still active until TLG Instrument Manager is closed): %s",
     "Vref fuera de rango (1 a 6 V).": "Vref out of range (1 to 6 V).",
     "Rref fuera de rango (1 Ω a 10 MΩ).": "Rref out of range (1 Ω to 10 MΩ).",
     "Calibración borrada.": "Calibration cleared.",
@@ -340,8 +340,8 @@ EN = {
     "sin comparar": "not compared",
     "Aplica cada tensión a la entrada del divisor y mídela con el multímetro. Sugeridas: 0, 3.3, 5, 7 y 15 V. El punto de 0 V solo muestra el offset.":
         "Apply each voltage to the divider input and measure it with the multimeter. Suggested: 0, 3.3, 5, 7 and 15 V. The 0 V point only shows the offset.",
-    "Sin factor guardado: el Hub usa el factor que escribas a mano en el multímetro.":
-        "No saved factor: the Hub uses the factor you type by hand in the multimeter.",
+    "Sin factor guardado: el TLG Instrument Manager usa el factor que escribas a mano en el multímetro.":
+        "No saved factor: TLG Instrument Manager uses the factor you type by hand in the multimeter.",
     "Factor guardado el %s: %.5g   (%d puntos)": "Factor saved on %s: %.5g   (%d points)",
     "Pin: %s   (%.1f cuentas, σ %.2f)": "Pin: %s   (%.1f counts, σ %.2f)",
     "Entrada estimada con el factor guardado: %s": "Input estimated with the saved factor: %s",

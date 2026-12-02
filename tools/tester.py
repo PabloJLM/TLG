@@ -101,7 +101,7 @@ def gui(a):
             super().__init__()
             self.setObjectName("panel")
             self.setStyleSheet(QSS)
-            self.setWindowTitle("LV_ESP32 · Probador de comandos")
+            self.setWindowTitle("TLG CLI")
             self.resize(1020, 700)
             self.wire = None
             self.hist, self.hpos = [], 0
@@ -333,7 +333,7 @@ def gui(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Probador de comandos LV_ESP32 v3")
+    ap = argparse.ArgumentParser(description="TLG CLI, firmware TLG v3")
     ap.add_argument("--port")
     ap.add_argument("--cmd", action="append", help="ejecuta el comando y sale (repetible)")
     ap.add_argument("--timeout", type=float, default=1.0, help="timeout de lectura (s), como VISA")

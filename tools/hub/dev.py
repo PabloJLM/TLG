@@ -109,7 +109,7 @@ class Device(object):
                 break
         if not ident or "n" not in ident:
             w.close()
-            raise DeviceError(T("La tarjeta en %s no responde. ¿Tiene el firmware LV_ESP32 v3?") % port)
+            raise DeviceError(T("La tarjeta en %s no responde. ¿Tiene el firmware TLG v3?") % port)
         self.wire = w
         self.port = port
         self._set_ident(ident["board"], ident["variant"], ident["version"],

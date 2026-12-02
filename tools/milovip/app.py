@@ -10,14 +10,14 @@ from PyQt5.QtWidgets import (
 import hub.lang as hlang
 from hub.lang import T
 
-from camilab import personalizados, traducciones
-from camilab.config import (
+from milovip import personalizados, traducciones
+from milovip.config import (
     APP, app_icon, associate_linux, associate_windows, cfg_read, cfg_write, EXT_PROJ, EXT_VI,
-    set_theme, side_image, TH, WIKI_URL)
-from camilab.documento import load_cami
-from camilab.ventana_instrumento import (
+    set_theme, side_image, tesla_image, TH, WIKI_URL)
+from milovip.documento import load_cami
+from milovip.ventana_instrumento import (
     add_actions, add_examples, add_language, add_theme, add_tools, InstrumentWindow)
-from camilab.ventana_proyecto import ProjectWindow
+from milovip.ventana_proyecto import ProjectWindow
 
 
 SUBTITULO = "Instrumentación de bajo costo · Tesla Lab · Universidad Galileo"
@@ -109,7 +109,7 @@ class Home(QMainWindow):
         m = mb.addMenu(T("Ayuda"))
         m.addAction(T("Documentación")).triggered.connect(
             lambda: QDesktopServices.openUrl(QUrl(WIKI_URL)))
-        m.addAction(T("Acerca de CamiLab")).triggered.connect(
+        m.addAction(T("Acerca de MiLOVIP")).triggered.connect(
             lambda: QMessageBox.about(self, APP, "<b>%s</b><br>%s" % (APP, T(SUBTITULO))))
 
         m = mb.addMenu(T("Configuración"))
@@ -146,7 +146,10 @@ class Home(QMainWindow):
         body.setObjectName("panel")
         row = QHBoxLayout(body)
         row.addWidget(column)
-        row.addWidget(SideImage(side_image()), 1)
+        logos = QVBoxLayout()
+        logos.addWidget(SideImage(side_image()), 3)
+        logos.addWidget(SideImage(tesla_image()), 1)
+        row.addLayout(logos, 1)
         self.setCentralWidget(body)
 
     def closeEvent(self, e):
@@ -192,7 +195,7 @@ class CamiApp(object):
 
     def open_dialog(self, parent):
         p, _f = QFileDialog.getOpenFileName(parent, T("Abrir"), os.path.expanduser("~"),
-                                            "CamiLab (*%s *%s)" % (EXT_VI, EXT_PROJ))
+                                            "MiLOVIP (*%s *%s)" % (EXT_VI, EXT_PROJ))
         if p:
             self.open_path(p)
 
@@ -221,7 +224,7 @@ class CamiApp(object):
         except Exception as e:
             QMessageBox.warning(parent, APP, T("No se pudieron asociar los archivos: %s") % e)
             return
-        msg = T("Listo: los archivos %s y %s se abren con CamiLab.") % (EXT_VI, EXT_PROJ)
+        msg = T("Listo: los archivos %s y %s se abren con MiLOVIP.") % (EXT_VI, EXT_PROJ)
         if missing:
             msg += "\n\n" + T("Faltan íconos en la carpeta iconos/: %s. Ponlos y vuelve a "
                               "asociar para que se vean.") % ", ".join(missing)
@@ -242,7 +245,7 @@ class CamiApp(object):
             return
         hlang.save(lang)
         QMessageBox.information(parent, APP, T("El idioma cambia la próxima vez que abras "
-                                               "CamiLab."))
+                                               "MiLOVIP."))
 
 
 def main():

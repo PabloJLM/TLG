@@ -3,8 +3,8 @@ import os
 
 from hub.lang import T
 
-from camilab.bloques import SPECS
-from camilab.config import PROJ
+from milovip.bloques import SPECS
+from milovip.config import PROJ
 
 
 def struct_ports(node):
@@ -71,7 +71,7 @@ def new_panel():
 
 
 def new_doc():
-    return {"camilab": 1, "nodes": {}, "wires": [], "next": 1, "panel": new_panel()}
+    return {"milovip": 1, "nodes": {}, "wires": [], "next": 1, "panel": new_panel()}
 
 
 def add_node(doc, tid, x, y, **params):
@@ -171,7 +171,7 @@ def load_cami(path):
     with open(path, encoding="utf-8") as f:
         doc = json.load(f)
     if "nodes" not in doc:
-        raise ValueError(T("No es un archivo de CamiLab."))
+        raise ValueError(T("No es un archivo de MiLOVIP."))
     for n in doc["nodes"].values():
         if n["type"] not in SPECS:
             raise ValueError(T("Bloque desconocido: %s") % n["type"])

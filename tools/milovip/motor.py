@@ -5,8 +5,8 @@ from PyQt5.QtCore import QThread, pyqtSignal
 
 from hub.lang import T
 
-from camilab.bloques import SPECS
-from camilab.documento import compute_parents, is_desc
+from milovip.bloques import SPECS
+from milovip.documento import compute_parents, is_desc
 
 
 class Abort(Exception):

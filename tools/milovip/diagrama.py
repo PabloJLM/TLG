@@ -7,14 +7,14 @@ from PyQt5.QtWidgets import (
 from hub.lang import T
 from hub.ui import svg_pixmap
 
-from camilab.bloques import CATS, SPECS
-from camilab.config import TH
-from camilab.documento import (
+from milovip.bloques import CATS, SPECS
+from milovip.config import TH
+from milovip.documento import (
     add_node, add_wire, compute_parents, is_desc, node_size, ports, remove_node)
-from camilab.items import (
+from milovip.items import (
     BaseItem, frame_name, GLYPH, MIME, ncases, node_port_pos, NodeItem, PortItem, PropDialog,
     StructItem, WireItem)
-from camilab.widgets import REPS
+from milovip.widgets import REPS
 
 
 REP_TYPES = ("ctl_num", "ind_num", "ctl_arr_num", "ind_arr_num", "const_num")
@@ -132,7 +132,7 @@ class View(QGraphicsView):
         QGraphicsView.keyPressEvent(self, e)
 
 
-CAT_ICON = {"LV_ESP32": "cat_io", "Diagnóstico": "cat_diag", "WiFi y FTP": "cat_net",
+CAT_ICON = {"TLG Hub": "cat_io", "Diagnóstico": "cat_diag", "WiFi y FTP": "cat_net",
             "Numérico": "cat_num", "Comparación": "cat_cmp", "Booleano": "cat_bool",
             "Arreglos": "cat_arr", "Tiempo": "cat_time", "Texto": "cat_str",
             "Archivo": "cat_file", "Estructuras": "cat_struct", "Personalizados": "cat_custom"}

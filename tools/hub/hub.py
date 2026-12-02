@@ -58,7 +58,7 @@ class Hub(QWidget):
         self.connector = None
         self.setObjectName("panel")
         self.setStyleSheet(HUB_QSS)
-        self.setWindowTitle("LV_ESP32 Instrument Launcher")
+        self.setWindowTitle("TLG Instrument Manager")
         self.setWindowIcon(app_icon("hub"))
 
         root = QVBoxLayout(self)
@@ -167,7 +167,7 @@ class Hub(QWidget):
         self.conn_button(T("Desconectar"), "stop")
         self.lb_dev.setText(dev.describe())
         self.lb_cnt.setText(dev.counts())
-        self.setWindowTitle("LV_ESP32 Instrument Launcher - " + dev.board_name)
+        self.setWindowTitle("TLG Instrument Manager - " + dev.board_name)
         self.set_status(T("Conectado. Abre un instrumento."), "ok")
         self._tiles()
         for w in list(self.wins.values()):
@@ -192,7 +192,7 @@ class Hub(QWidget):
         self.cb_port.setEnabled(True)
         self.lb_dev.setText(T("Sin conexión"))
         self.lb_cnt.setText("")
-        self.setWindowTitle("LV_ESP32 Instrument Launcher")
+        self.setWindowTitle("TLG Instrument Manager")
         self.set_status(T("Desconectado."), "")
         self._tiles()
 

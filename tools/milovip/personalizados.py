@@ -10,10 +10,10 @@ from PyQt5.QtWidgets import (
 
 from hub.lang import T
 
-from camilab import bloques
-from camilab.bloques import CATS, CH, SES, SPECS, boolean, check_ack, need_ses, num, spec
+from milovip import bloques
+from milovip.bloques import CATS, CH, SES, SPECS, boolean, check_ack, need_ses, num, spec
 
-DIR = os.path.join(os.path.expanduser("~"), "CamiLab", "bloques")
+DIR = os.path.join(os.path.expanduser("~"), "MiLOVIP", "bloques")
 CAT = "Personalizados"
 IN_TYPES = (("num", "Número (1 byte)"), ("str", "Texto"))
 REPLIES = (("ack", "Confirmación (AA / XX)"), ("dig", "Digital (A0 / A1)"),
@@ -105,7 +105,7 @@ def load():
 
 def refresh():
     load()
-    from camilab.diagrama import Palette
+    from milovip.diagrama import Palette
     for w in QApplication.allWidgets():
         if isinstance(w, Palette):
             w.fill()

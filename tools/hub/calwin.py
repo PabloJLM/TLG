@@ -24,12 +24,12 @@ class CalBase(InstrumentWindow):
 class CalWin(CalBase):
     TITLE = T("Calibración")
     MODES = False
-    HELP = T("Calibra las lecturas del Hub contra un multímetro.\n\nTarjeta: escribe el Vref "
+    HELP = T("Calibra las lecturas del TLG Instrument Manager contra un multímetro.\n\nTarjeta: escribe el Vref "
              "real (pin 3V3 o 5V) y la Rref real del óhmetro.\n\nCanal AI:\n1. Conecta una "
              "fuente variable al canal y presiona Run.\n2. Ajusta ~10 % del rango, escribe lo "
              "que marca el multímetro y captura el punto 1.\n3. Repite cerca del 90 % con el "
              "punto 2.\n4. Presiona Calcular y guardar.\n\nSe guarda por modelo de tarjeta y "
-             "solo vale para el Hub. El firmware y LabVIEW siguen dando cuentas sin calibrar.")
+             "solo vale para el TLG Instrument Manager. El firmware y LabVIEW siguen dando cuentas sin calibrar.")
 
     def build(self):
         self.pts = [None, None]
@@ -394,7 +394,7 @@ class CalOhm(PointCalWin):
              "entre el canal y GND.\n2. Escribe su valor medido con el multímetro.\n3. "
              "Presiona Run, espera una lectura estable y captura.\n4. Repite con cada una y "
              "presiona Calcular y guardar.\n\nLa tabla reemplaza a Rref en toda la tarjeta. "
-             "Lejos de los puntos no es fiable. Solo vale para el Hub.")
+             "Lejos de los puntos no es fiable. Solo vale para el TLG Instrument Manager.")
 
     def make_ref_spin(self, val):
         return dspin(1.0, 10e6, val, 2, "Ω", 1)
@@ -456,7 +456,7 @@ class CalDiv(PointCalWin):
              "divisor con un multímetro y con la cuenta teórica.\n2. Aplica cada tensión (0, "
              "3.3, 5, 7, 15 V) a la entrada del divisor.\n3. Escribe lo que marca el "
              "multímetro, presiona Run y captura.\n4. Presiona Calcular y guardar.\n\nLos "
-             "puntos con el pin saturado no se usan. Solo vale para el Hub.")
+             "puntos con el pin saturado no se usan. Solo vale para el TLG Instrument Manager.")
 
     def make_ref_spin(self, val):
         return dspin(0.0, 60.0, val, 4, "V", 0.1)
@@ -493,7 +493,7 @@ class CalDiv(PointCalWin):
             return
         p = self.hub.cal.probe_info(d.board, self._ch)
         if p is None:
-            self.lb_cur.setText(T("Sin factor guardado: el Hub usa el factor que escribas "
+            self.lb_cur.setText(T("Sin factor guardado: el TLG Instrument Manager usa el factor que escribas "
                                   "a mano en el multímetro."))
         else:
             self.lb_cur.setText(T("Factor guardado el %s: %.5g   (%d puntos)") % (
