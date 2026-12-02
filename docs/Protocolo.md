@@ -1,6 +1,6 @@
 # Protocolo serial LV_ESP32
 
-Referencia de cada comando, qué bytes espera la placa y qué devuelve. Sale de `firmware/lv_protocol.cpp`, `firmware/lv_gen.cpp` y `firmware/lv_hal.cpp`, versión de firmware 3.0.0. Al final hay una tabla de qué comandos ya tienen VI y cuáles faltan.
+Referencia de cada comando, qué bytes espera la placa y qué devuelve. Sale de `firmware/lv_protocol.cpp`, `firmware/lv_gen.cpp` y `firmware/lv_hal.cpp`, versión de firmware 3.0.0. 
 
 ## Trama
 
@@ -139,34 +139,3 @@ Solo en ESP32 compilado con `-DLV_ONLINE`. En las demás compilaciones estos byt
   - Estado WiFi, `0` apagado, `1` conectando, `2` conectado, `3` falló.
   - Estado FTP, `0` apagado, `1` activo, `2` error de SD.
   - Sin conexión la IP sale `0.0.0.0` y el rssi 0.
-
-## Qué VI hay y cuáles faltan
-
-Esto sale de los nombres de archivo del repo, no abrí el contenido de los VI. Hay que confirmar a mano qué comando manda cada uno, sobre todo los marcados con `?`.
-
-| Cmd | Función | VI reutilizable | Ejemplo |
-|---|---|---|---|
-| `0x01` | Digital write | `Basicas/Digital_Write.vi` | `Digital_Write_Ex.vi` |
-| `0x02` | Digital read | `Basicas/Digital_Read.vi` | `Digital_Read_Ex.vi` |
-| `0x03` | NeoPixel todos | `Avanzadas/Neopixel_All.vi` | `Neopixel_Control_Ex.vi` |
-| `0x04` | NeoPixel uno | `Avanzadas/Neopixel_Sel.vi` ? | `Neopixel_Control_Ex.vi` |
-| `0x05` | Analog read | `Basicas/Analog_Read.vi` | `Analog_Read_Ex.vi` |
-| `0x06` | Analog write | `Basicas/Analog_Write.vi` | `Analog_Write_Ex.vi` |
-| `0x07` | PWM | `Basicas/PWM_Write.vi` | `PWM_Write_Ex.vi` |
-| `0x08` | Servo | falta | `Servo_Control_Ex.vi` |
-| `0x09` | LCD I2C | falta | `LCD_I2C_Ex.vi` |
-| `0x0A` | NeoPixel pin | falta, o es `Neopixel_Sel.vi` ? | no hay |
-| `0xEF` | Identidad | falta | `Board_Info_Ex.vi` |
-| `0xF0` | Ping | falta | no hay |
-| `0xD0` | Generador iniciar | falta | `Function_Generator_Ex.vi` |
-| `0xD1` | Generador parar | falta | `Function_Generator_Ex.vi` |
-| `0xD2` | Generador estado | falta | no hay |
-| `0xC1` a `0xC6` | WiFi y FTP | falta | no hay |
-
-Los demás VI no mandan comandos del protocolo.
-
-- `Open.vi` y `Close.vi` abren y cierran el puerto.
-- `CMD2.vi` y `CMDLinea.vi` son los VI internos que arman y mandan la trama y leen la respuesta.
-- `Shell_exec.vi` y `Probador.vi` son internos.
-
-Si los ejemplos de Servo, LCD, Generador e Identidad arman la trama directo con `CMD2.vi`, lo más corto es convertir cada uno en un VI en `Basicas/` o `Avanzadas/`. El orden que yo seguiría es LCD, Servo, Identidad, NeoPixel pin y Generador, y dejar WiFi y FTP para el final porque solo existen en la variante ONLINE.
